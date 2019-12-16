@@ -1,8 +1,8 @@
 import React, { StrictMode, memo, useCallback, useRef, useState } from 'react'
 import { instanceOf, node, number, object, oneOfType, string } from 'prop-types'
-import cn from './Uncontrolled.css'
+import UncontrolledActivated from './UncontrolledActivated'
+import cn from './Main.css'
 import sharedCn from './Shared.css'
-import Activated from './Activated'
 
 const Uncontrolled = ({
   children,
@@ -34,7 +34,7 @@ const Uncontrolled = ({
     setIsChildLoaded(true)
   }, [])
 
-  const handleDeactivate = useCallback(() => {
+  const handleChildUnload = useCallback(() => {
     setIsActive(false)
     setIsChildLoaded(false)
 
@@ -58,10 +58,10 @@ const Uncontrolled = ({
           ref={btnRef}
         />
         {isActive && (
-          <Activated
+          <UncontrolledActivated
             closeText={closeText}
-            onDeactivate={handleDeactivate}
             onLoad={handleChildLoad}
+            onUnload={handleChildUnload}
             overlayBgColorEnd={overlayBgColorEnd}
             overlayBgColorStart={overlayBgColorStart}
             parentRef={wrapRef}
@@ -71,7 +71,7 @@ const Uncontrolled = ({
             zoomMargin={zoomMargin}
           >
             {children}
-          </Activated>
+          </UncontrolledActivated>
         )}
       </div>
     </StrictMode>
